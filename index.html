@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -22,21 +22,14 @@
   padding: 0;
 }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
   font-family: Georgia, serif;
   color: var(--white);
-
   background-image:
-    linear-gradient(
-      rgba(35, 8, 30, .30),
-      rgba(35, 8, 30, .48)
-    ),
+    linear-gradient(rgba(35, 8, 30, .30), rgba(35, 8, 30, .48)),
     url("./fundo-floral.jpeg.png");
-
   background-color: var(--dark);
   background-size: cover;
   background-position: center;
@@ -76,9 +69,7 @@ nav a {
   font-size: 17px;
 }
 
-nav a:hover {
-  color: white;
-}
+nav a:hover { color: white; }
 
 main {
   max-width: 1000px;
@@ -107,8 +98,6 @@ main {
   line-height: 1.8;
 }
 
-/* FOTOS DO CASAL */
-
 .photos {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -124,9 +113,7 @@ main {
   box-shadow: 0 5px 18px #16091b80;
 }
 
-.photo-card:nth-child(2) {
-  transform: rotate(2deg);
-}
+.photo-card:nth-child(2) { transform: rotate(2deg); }
 
 .photos img {
   width: 100%;
@@ -141,8 +128,6 @@ main {
   margin-top: 15px;
   font-style: italic;
 }
-
-/* FLORES */
 
 .flower-grid {
   display: grid;
@@ -186,8 +171,6 @@ main {
   margin-top: 10px;
 }
 
-/* SURPRESA */
-
 .surprise {
   border: 3px solid #ff9bc8;
   box-shadow: 0 0 25px #ff75b8;
@@ -201,7 +184,7 @@ button {
   color: #54243f;
   font-size: 20px;
   cursor: pointer;
-  margin-top: 25px;
+  margin: 15px 8px;
   transition: .3s;
 }
 
@@ -223,8 +206,6 @@ footer {
   color: #ffd6e9;
 }
 
-/* CORAÇÕES */
-
 .heart {
   position: fixed;
   bottom: -30px;
@@ -242,32 +223,13 @@ footer {
   }
 }
 
-/* CELULAR */
-
 @media(max-width: 600px) {
-  .photos {
-    grid-template-columns: 1fr;
-  }
-
-  .flower-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .flower img {
-    height: 130px;
-  }
-
-  .paper {
-    padding: 20px;
-  }
-
-  nav {
-    gap: 15px;
-  }
-
-  body {
-    background-attachment: scroll;
-  }
+  .photos { grid-template-columns: 1fr; }
+  .flower-grid { grid-template-columns: repeat(2, 1fr); }
+  .flower img { height: 130px; }
+  .paper { padding: 20px; }
+  nav { gap: 15px; }
+  body { background-attachment: scroll; }
 }
 </style>
 </head>
@@ -291,7 +253,6 @@ footer {
 
 <section class="paper" id="historia">
   <h2>Nossa história ❤️</h2>
-
   <p>
     Eu não sei exatamente onde essa nossa história
     vai chegar, mas sei que conhecer você está sendo
@@ -301,91 +262,74 @@ footer {
 
 <section class="paper" id="fotos">
   <h2>Nossos momentos 📸</h2>
-
   <div class="photos">
-
     <div class="photo-card">
       <img src="foto1.jpeg" alt="Nossa primeira foto">
       <p class="caption">Nossa primeira foto ♡</p>
     </div>
-
     <div class="photo-card">
       <img src="foto2.jpeg" alt="Mais um momento nosso">
       <p class="caption">Mais um dos nossos momentos ♡</p>
     </div>
-
   </div>
 </section>
 
 <section class="paper" id="flores">
   <h2>Um jardim só seu 🌷</h2>
-
   <p>
     Entre tantas flores no mundo,
     você é a que faz meus dias florescerem. ❤️
   </p>
 
   <div class="flower-grid">
-
     <div class="flower">
       <img src="lirio.jpg" alt="Lírio">
       <strong>Lírio 🤍</strong>
-      <p>
-        Representa pureza, carinho e admiração.
-        Uma flor que simboliza o quanto você é especial.
-      </p>
+      <p>Representa pureza, carinho e admiração.
+      Uma flor que simboliza o quanto você é especial.</p>
     </div>
 
     <div class="flower">
       <img src="lavanda.jpg" alt="Lavanda">
       <strong>Lavanda 💜</strong>
-      <p>
-        Representa paz, tranquilidade e serenidade.
-        Assim como você, que deixa meus dias mais leves.
-      </p>
+      <p>Representa paz, tranquilidade e serenidade.
+      Assim como você, que deixa meus dias mais leves.</p>
     </div>
 
     <div class="flower">
       <img src="iris.jpg" alt="Íris">
       <strong>Íris 🌸</strong>
-      <p>
-        Representa esperança, confiança e admiração.
-        Simboliza a vontade de viver momentos bonitos juntos.
-      </p>
+      <p>Representa esperança, confiança e admiração.
+      Simboliza a vontade de viver momentos bonitos juntos.</p>
     </div>
 
     <div class="flower">
       <img src="tulipa.jpg" alt="Tulipa">
       <strong>Tulipa 🌷</strong>
-      <p>
-        Representa amor, carinho e romantismo.
-        Uma flor para lembrar o quanto você é importante.
-      </p>
+      <p>Representa amor, carinho e romantismo.
+      Uma flor para lembrar o quanto você é importante.</p>
     </div>
-
   </div>
 </section>
 
 <section class="paper">
   <h2>Uma pequena cartinha 💌</h2>
-
   <p>
     O ano de 2026, para ser mais exato, começou para mim de uma forma especial no dia 29 de outubro, às 22h15, quando tivemos nossa primeira conversa. Naquele momento, eu achava que não passaria dali, até porque não te conhecia tanto quanto tenho conhecido agora. E sei que ainda tenho muito a conhecer sobre você, e sempre vou estar disposto a isso.
 
-Porque você é literalmente uma pessoa incrível, e ter te mandado mensagem naquele dia foi uma das melhores escolhas que fiz. Foi o começo de algo que eu espero que ainda tenha muita história pela frente.
+    Porque você é literalmente uma pessoa incrível, e ter te mandado mensagem naquele dia foi uma das melhores escolhas que fiz. Foi o começo de algo que eu espero que ainda tenha muita história pela frente.
 
-Espero que neste ano possamos fazer acontecer alguma coisa de verdade. Ou sim ou sim, não tem essa de não KKKKKKK.
+    Espero que neste ano possamos fazer acontecer alguma coisa de verdade. Ou sim ou sim, não tem essa de não KKKKKKK.
 
-Mas falando sério agora, está tanto na minha quanto na sua cara que tenho gostado MUITOO de você. Não vou mentir: tem horas que não sei o que você quer e minha mente entra em conflito KKKKK.
+    Mas falando sério agora, está tanto na minha quanto na sua cara que tenho gostado MUITOO de você. Não vou mentir: tem horas que não sei o que você quer e minha mente entra em conflito KKKKK.
 
-Obrigado por ser a pessoa com quem posso realmente compartilhar coisas que sempre guardei para mim. Obrigado também por estar comigo nessa fase em que estou começando a conquistar minhas coisas. Fico lisonjeado por poder compartilhar cada conquista com você. Mesmo sem me conhecer tanto, você está sempre me apoiando e torcendo para que tudo dê certo.
+    Obrigado por ser a pessoa com quem posso realmente compartilhar coisas que sempre guardei para mim. Obrigado também por estar comigo nessa fase em que estou começando a conquistar minhas coisas. Fico lisonjeado por poder compartilhar cada conquista com você. Mesmo sem me conhecer tanto, você está sempre me apoiando e torcendo para que tudo dê certo.
 
-Não vou falar tudo o que tenho para dizer aqui agora, até porque talvez exista uma parte 2... E isso só depende de você. ❤️
+    Não vou falar tudo o que tenho para dizer aqui agora, até porque talvez exista uma parte 2... E isso só depende de você. ❤️
   </p>
 </section>
 
 <section class="paper surprise" id="surpresa">
-
   <h2>Agora uma perguntinha...</h2>
 
   <p>
@@ -393,19 +337,15 @@ Não vou falar tudo o que tenho para dizer aqui agora, até porque talvez exista
     momentos especiais?
   </p>
 
-  <button onclick="responder()">
-    Aceito! ❤️
+  <button onclick="responder('sim')">
+    Sim, quero ❤️
   </button>
 
-  <div id="answer">
-    Aaaaah, sabia que você ia sorrir! 🥹❤️
+  <button onclick="responder('nao')">
+    Não ❤️
+  </button>
 
-    <br><br>
-
-    Prometo tentar não ser tão chato...
-    não prometo muito. 😂
-  </div>
-
+  <div id="answer"></div>
 </section>
 
 </main>
@@ -415,32 +355,41 @@ Não vou falar tudo o que tenho para dizer aqui agora, até porque talvez exista
 </footer>
 
 <script>
-function responder() {
+function responder(escolha) {
 
+  const numero = "5511916536242";
+  let mensagem = "";
+  let resposta = "";
+
+  if (escolha === "sim") {
+    mensagem = "Sim, quero descobrir a parte 2";
+    resposta = "AAAAAH! 🥹❤️ Agora você me deixou ainda mais ansioso para escrever a parte 2!";
+  } else {
+    mensagem = "Não, quero continuar do jeito que estamos";
+    resposta = "Tudo bem! ❤️ O importante é continuarmos sendo sinceros um com o outro.";
+  }
+
+  document.getElementById("answer").innerHTML = resposta;
   document.getElementById("answer").style.display = "block";
 
   for (let i = 0; i < 25; i++) {
-
     setTimeout(() => {
-
       const heart = document.createElement("span");
-
       heart.className = "heart";
       heart.innerHTML = "♥";
-
       heart.style.left = Math.random() * 100 + "vw";
-
       document.body.appendChild(heart);
 
-      setTimeout(() => {
-        heart.remove();
-      }, 4000);
-
+      setTimeout(() => heart.remove(), 4000);
     }, i * 100);
   }
+
+  const link = "https://wa.me/" + numero + "?text=" +
+    encodeURIComponent(mensagem);
+
+  window.open(link, "_blank");
 }
 </script>
 
 </body>
 </html>
-```
