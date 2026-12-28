@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -30,15 +30,18 @@ body {
   font-family: Georgia, serif;
   color: var(--white);
 
-  /* FUNDO FLORAL */
-  background:
+  background-image:
     linear-gradient(
       rgba(35, 8, 30, .30),
       rgba(35, 8, 30, .48)
     ),
-    url("fundo-floral.jpeg.png") center center / cover fixed;
+    url("./fundo-floral.jpeg.png");
 
   background-color: var(--dark);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
 }
 
 header {
@@ -104,11 +107,13 @@ main {
   line-height: 1.8;
 }
 
-/* FOTOS */
+/* FOTOS DO CASAL */
+
 .photos {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 25px;
+  align-items: start;
 }
 
 .photo-card {
@@ -125,10 +130,10 @@ main {
 
 .photos img {
   width: 100%;
-  height: autopx;
+  height: auto;
   max-height: none;
   object-fit: contain;
-object-position: center;
+  object-position: center;
   display: block;
 }
 
@@ -138,6 +143,7 @@ object-position: center;
 }
 
 /* FLORES */
+
 .flower-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -147,22 +153,41 @@ object-position: center;
 
 .flower {
   background: #fff4f8;
-  padding: 20px 10px;
-  border-radius: 12px;
+  padding: 15px;
+  border-radius: 15px;
   color: #85456d;
+  box-shadow: 0 4px 12px #54243f30;
+  transition: .3s;
 }
 
-.flower span {
+.flower:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px #54243f40;
+}
+
+.flower img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 10px;
+  margin-bottom: 12px;
   display: block;
-  font-size: 38px;
-  margin-bottom: 10px;
 }
 
 .flower strong {
   font-size: 18px;
+  display: block;
+}
+
+.flower p {
+  font-size: 15px;
+  line-height: 1.5;
+  margin-top: 10px;
 }
 
 /* SURPRESA */
+
 .surprise {
   border: 3px solid #ff9bc8;
   box-shadow: 0 0 25px #ff75b8;
@@ -199,6 +224,7 @@ footer {
 }
 
 /* CORAÇÕES */
+
 .heart {
   position: fixed;
   bottom: -30px;
@@ -217,17 +243,18 @@ footer {
 }
 
 /* CELULAR */
+
 @media(max-width: 600px) {
   .photos {
     grid-template-columns: 1fr;
   }
 
-  .photos img {
-    height: 300px;
-  }
-
   .flower-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .flower img {
+    height: 130px;
   }
 
   .paper {
@@ -236,6 +263,10 @@ footer {
 
   nav {
     gap: 15px;
+  }
+
+  body {
+    background-attachment: scroll;
   }
 }
 </style>
@@ -297,23 +328,39 @@ footer {
   <div class="flower-grid">
 
     <div class="flower">
-      <span>🌸</span>
-      <strong>Lírio</strong>
+      <img src="lirio.jpg" alt="Lírio">
+      <strong>Lírio 🤍</strong>
+      <p>
+        Representa pureza, carinho e admiração.
+        Uma flor que simboliza o quanto você é especial.
+      </p>
     </div>
 
     <div class="flower">
-      <span>💜</span>
-      <strong>Lavanda</strong>
+      <img src="lavanda.jpg" alt="Lavanda">
+      <strong>Lavanda 💜</strong>
+      <p>
+        Representa paz, tranquilidade e serenidade.
+        Assim como você, que deixa meus dias mais leves.
+      </p>
     </div>
 
     <div class="flower">
-      <span>🪻</span>
-      <strong>Íris</strong>
+      <img src="iris.jpg" alt="Íris">
+      <strong>Íris 🌸</strong>
+      <p>
+        Representa esperança, confiança e admiração.
+        Simboliza a vontade de viver momentos bonitos juntos.
+      </p>
     </div>
 
     <div class="flower">
-      <span>🌷</span>
-      <strong>Tulipa</strong>
+      <img src="tulipa.jpg" alt="Tulipa">
+      <strong>Tulipa 🌷</strong>
+      <p>
+        Representa amor, carinho e romantismo.
+        Uma flor para lembrar o quanto você é importante.
+      </p>
     </div>
 
   </div>
@@ -393,3 +440,4 @@ function responder() {
 
 </body>
 </html>
+```
