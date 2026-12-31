@@ -223,7 +223,7 @@ footer {
   }
 }
 
-/* BOTÃO DE MÚSICA */
+/* BOTÃO DA MÚSICA */
 #playMusic {
   position: fixed;
   bottom: 20px;
@@ -239,16 +239,6 @@ footer {
   border: 2px solid white;
   box-shadow: 0 0 20px #ff75b8;
   font-size: 23px;
-}
-
-#youtube-player {
-  position: fixed;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-  pointer-events: none;
-  left: -10px;
-  bottom: 0;
 }
 
 @media(max-width: 600px) {
@@ -382,36 +372,55 @@ footer {
   Feito com carinho, especialmente para Mirella ♡
 </footer>
 
+<!-- ARQUIVO DE MÚSICA -->
+<audio id="musica" preload="auto">
+  <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
 <!-- BOTÃO PLAY -->
 <button id="playMusic" onclick="tocarMusica()" aria-label="Tocar música">
   ▶
 </button>
 
-<div id="youtube-player"></div>
-
 <script>
+
+// CONFIGURAÇÃO DA MÚSICA
+const musica = document.getElementById("musica");
 
 let musicaIniciada = false;
 
 function tocarMusica() {
+
   if (musicaIniciada) return;
 
-  musicaIniciada = true;
+  musica.currentTime = 12;
 
-  const player = document.createElement("iframe");
+  musica.play().then(() => {
+    musicaIniciada = true;
 
-  player.src =
-    "https://www.youtube.com/embed/kbCtpDwVCLQ?autoplay=1&start=12&end=72&playsinline=1&rel=0";
+    document.getElementById("playMusic").innerHTML = "❤️";
 
-  player.allow = "autoplay; encrypted-media";
-  player.title = "Música especial";
-
-  document.getElementById("youtube-player")
-    .appendChild(player);
-
-  document.getElementById("playMusic").innerHTML = "❤️";
+  }).catch((erro) => {
+    console.log("Não foi possível iniciar a música:", erro);
+    musicaIniciada = false;
+  });
 }
 
+// PARAR A MÚSICA EM 01:12
+musica.addEventListener("timeupdate", function() {
+
+  if (musica.currentTime >= 72) {
+
+    musica.pause();
+    musica.currentTime = 72;
+    musicaIniciada = false;
+
+    document.getElementById("playMusic").innerHTML = "▶";
+  }
+
+});
+
+// RESPOSTAS E WHATSAPP
 function responder(escolha) {
 
   const numero = "5511916536242";
@@ -430,14 +439,19 @@ function responder(escolha) {
   document.getElementById("answer").style.display = "block";
 
   for (let i = 0; i < 25; i++) {
+
     setTimeout(() => {
+
       const heart = document.createElement("span");
+
       heart.className = "heart";
       heart.innerHTML = "♥";
       heart.style.left = Math.random() * 100 + "vw";
+
       document.body.appendChild(heart);
 
       setTimeout(() => heart.remove(), 4000);
+
     }, i * 100);
   }
 
