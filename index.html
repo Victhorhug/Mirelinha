@@ -372,41 +372,53 @@ footer {
   Feito com carinho, especialmente para Mirella ♡
 </footer>
 
-<!-- ARQUIVO DE MÚSICA -->
+<!-- ÁUDIO -->
 <audio id="musica" preload="auto">
   <source src="musica.mp3" type="audio/mpeg">
 </audio>
 
-<!-- BOTÃO PLAY -->
+<!-- BOTÃO DA MÚSICA -->
 <button id="playMusic" onclick="tocarMusica()" aria-label="Tocar música">
-  ▶
+  ...
 </button>
 
 <script>
 
 // CONFIGURAÇÃO DA MÚSICA
-const musica = document.getElementById("musica.mp3");
+const musica = document.getElementById("musica");
+const botaoMusica = document.getElementById("playMusic");
 
 let musicaIniciada = false;
 
-function tocarMusica() {
+async function tocarMusica() {
 
   if (musicaIniciada) return;
 
-  musica.currentTime = 12;
+  try {
+    // Espera os dados do áudio estarem disponíveis
+    if (musica.readyState < 1) {
+      await new Promise((resolve, reject) => {
+        musica.addEventListener("loadedmetadata", resolve, { once: true });
+        musica.addEventListener("error", reject, { once: true });
+        musica.load();
+      });
+    }
 
-  musica.play().then(() => {
+    musica.currentTime = 12;
+    await musica.play();
+
     musicaIniciada = true;
+    botaoMusica.innerHTML = "❤️";
 
-    document.getElementById("playMusic").innerHTML = "❤️";
-
-  }).catch((erro) => {
+  } catch (erro) {
     console.log("Não foi possível iniciar a música:", erro);
+    botaoMusica.innerHTML = "...";
     musicaIniciada = false;
-  });
+    alert("Não consegui carregar a música. Confira se o arquivo musica.mp3 está na mesma pasta do site.");
+  }
 }
 
-// PARAR A MÚSICA EM 01:12
+// PARA A MÚSICA EM 01:12
 musica.addEventListener("timeupdate", function() {
 
   if (musica.currentTime >= 72) {
@@ -415,7 +427,7 @@ musica.addEventListener("timeupdate", function() {
     musica.currentTime = 72;
     musicaIniciada = false;
 
-    document.getElementById("playMusic").innerHTML = "▶";
+    botaoMusica.innerHTML = "...";
   }
 
 });
