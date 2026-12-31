@@ -223,6 +223,34 @@ footer {
   }
 }
 
+/* BOTÃO DE MÚSICA */
+#playMusic {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 999;
+  width: 55px;
+  height: 55px;
+  padding: 0;
+  margin: 0;
+  border-radius: 50%;
+  background: #f58dbb;
+  color: #54243f;
+  border: 2px solid white;
+  box-shadow: 0 0 20px #ff75b8;
+  font-size: 23px;
+}
+
+#youtube-player {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  left: -10px;
+  bottom: 0;
+}
+
 @media(max-width: 600px) {
   .photos { grid-template-columns: 1fr; }
   .flower-grid { grid-template-columns: repeat(2, 1fr); }
@@ -354,7 +382,36 @@ footer {
   Feito com carinho, especialmente para Mirella ♡
 </footer>
 
+<!-- BOTÃO PLAY -->
+<button id="playMusic" onclick="tocarMusica()" aria-label="Tocar música">
+  ▶
+</button>
+
+<div id="youtube-player"></div>
+
 <script>
+
+let musicaIniciada = false;
+
+function tocarMusica() {
+  if (musicaIniciada) return;
+
+  musicaIniciada = true;
+
+  const player = document.createElement("iframe");
+
+  player.src =
+    "https://www.youtube.com/embed/kbCtpDwVCLQ?autoplay=1&start=12&end=72&playsinline=1&rel=0";
+
+  player.allow = "autoplay; encrypted-media";
+  player.title = "Música especial";
+
+  document.getElementById("youtube-player")
+    .appendChild(player);
+
+  document.getElementById("playMusic").innerHTML = "❤️";
+}
+
 function responder(escolha) {
 
   const numero = "5511916536242";
@@ -389,6 +446,7 @@ function responder(escolha) {
 
   window.open(link, "_blank");
 }
+
 </script>
 
 </body>
